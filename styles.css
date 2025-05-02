@@ -1,0 +1,407 @@
+:root {
+  --bg-olive: #121811;
+  --bg-olive-deep: #0b100a;
+  --bg-surface: rgba(22, 31, 21, 0.86);
+  --bg-surface-hover: rgba(30, 42, 28, 0.94);
+  --border-tac: rgba(74, 222, 128, 0.24);
+  --border-tac-strong: rgba(74, 222, 128, 0.55);
+  --phosphor: #4ade80;
+  --phosphor-dim: rgba(74, 222, 128, 0.16);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-dim: rgba(248, 113, 113, 0.16);
+  --text-main: #e4efe2;
+  --text-muted: #8ea38b;
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.tactical-body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-olive);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(74, 222, 128, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(251, 191, 36, 0.06), transparent 40%),
+    linear-gradient(rgba(74, 222, 128, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 222, 128, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  opacity: 0.45;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-phosphor {
+  color: var(--phosphor) !important;
+}
+
+.text-amber {
+  color: var(--amber) !important;
+}
+
+.text-danger-tac {
+  color: var(--danger) !important;
+}
+
+.text-muted-tac {
+  color: var(--text-muted) !important;
+}
+
+.hud-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-tac);
+  border-radius: 8px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(74, 222, 128, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hud-card:hover {
+  border-color: rgba(74, 222, 128, 0.38);
+}
+
+.brand-logo {
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.35));
+}
+
+.brand-title {
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-main);
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.tactical-badge {
+  background: var(--phosphor-dim);
+  border: 1px solid var(--border-tac-strong);
+  color: var(--phosphor);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Buttons */
+.btn-tac,
+.btn-tac-amber,
+.btn-tac-danger,
+.btn-fire {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  border-radius: 5px;
+  transition: all 0.16s ease;
+}
+
+.btn-tac {
+  background: rgba(18, 24, 17, 0.85);
+  color: var(--phosphor);
+  border: 1px solid var(--border-tac);
+}
+
+.btn-tac:hover,
+.btn-tac:focus-visible {
+  background: var(--phosphor-dim);
+  color: var(--phosphor);
+  border-color: var(--phosphor);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.25);
+}
+
+.btn-tac.active {
+  background: var(--phosphor);
+  color: var(--bg-olive-deep);
+  border-color: var(--phosphor);
+}
+
+.btn-tac-amber {
+  background: rgba(18, 24, 17, 0.85);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.btn-tac-amber:hover,
+.btn-tac-amber:focus-visible {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+}
+
+.btn-tac-amber.active {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+.btn-tac-danger {
+  background: rgba(18, 24, 17, 0.85);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.btn-tac-danger:hover,
+.btn-tac-danger:focus-visible {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-fire {
+  background: var(--phosphor);
+  color: var(--bg-olive-deep);
+  border: 1px solid var(--phosphor);
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.3);
+}
+
+.btn-fire:hover:not(:disabled) {
+  background: #6ee79a;
+  color: var(--bg-olive-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+}
+
+.btn-fire:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-fire:disabled,
+.btn-tac:disabled,
+.btn-tac-amber:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Telemetry Cards */
+.telemetry-card {
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.telemetry-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.2rem 0;
+}
+
+.telemetry-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* Stage & Canvas */
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--phosphor);
+  box-shadow: 0 0 10px var(--phosphor);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.amber {
+  background: var(--amber);
+  box-shadow: 0 0 10px var(--amber);
+}
+
+.status-dot.danger {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+}
+
+.telemetry-banner {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+}
+
+.aim-readout {
+  font-size: 0.85rem;
+  background: var(--bg-olive-deep);
+  border: 1px solid var(--border-tac);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: var(--bg-olive-deep);
+  border: 1px solid var(--border-tac);
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+#rangeCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.border-top-tac {
+  border-top: 1px solid rgba(74, 222, 128, 0.16);
+}
+
+.tactical-input {
+  width: 92px;
+  background: var(--bg-olive-deep);
+  border: 1px solid var(--border-tac);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tactical-input:focus {
+  background: var(--bg-olive-deep);
+  color: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 0.2rem rgba(251, 191, 36, 0.2);
+}
+
+.tactical-slider {
+  min-width: 120px;
+  accent-color: var(--phosphor);
+}
+
+.tactical-slider::-webkit-slider-thumb {
+  background: var(--amber);
+}
+
+.tactical-slider::-moz-range-thumb {
+  background: var(--amber);
+}
+
+/* Bottom Panels */
+.panel-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--phosphor);
+}
+
+.shot-log {
+  height: 175px;
+  overflow-y: auto;
+  background: var(--bg-olive-deep);
+  border: 1px solid rgba(74, 222, 128, 0.16);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.log-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.28rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid var(--border-tac);
+}
+
+.log-entry.low {
+  border-left-color: var(--amber);
+}
+
+.log-entry.high {
+  border-left-color: var(--danger);
+}
+
+.log-entry.hit {
+  border-left-color: var(--phosphor);
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.manual-list {
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.manual-list li + li {
+  margin-top: 0.35rem;
+}
+
+.manual-list code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--phosphor);
+  background: rgba(74, 222, 128, 0.1);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+}
+
+@media (max-width: 576px) {
+  .canvas-wrapper {
+    height: 240px;
+  }
+  .telemetry-banner {
+    font-size: 0.72rem;
+  }
+}
