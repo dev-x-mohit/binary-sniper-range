@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BINARY SNIPER // Tactical Range-Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tactical-body">
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <div class="container-xl py-3 py-lg-4 position-relative z-1">
+    <!-- Top Tactical Header -->
+    <header class="hud-card hud-header mb-3 px-3 py-2 px-md-4 py-md-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Unique SVG Brand Logo: Crosshair Reticle -->
+        <svg class="brand-logo" width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Binary Sniper Reticle Logo">
+          <circle cx="24" cy="24" r="19" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="24" cy="24" r="11" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.85"/>
+          <circle cx="24" cy="24" r="2.5" fill="#4ade80"/>
+          <line x1="24" y1="1" x2="24" y2="11" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+          <line x1="24" y1="37" x2="24" y2="47" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+          <line x1="1" y1="24" x2="11" y2="24" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+          <line x1="37" y1="24" x2="47" y2="24" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9 9L13 13M39 9L35 13M9 39L13 35M39 39L35 35" stroke="#4ade80" stroke-width="1.5" stroke-opacity="0.6"/>
+        </svg>
+        <div>
+          <div class="d-flex align-items-center gap-2">
+            <h1 class="brand-title mb-0">BINARY SNIPER</h1>
+            <span class="badge tactical-badge">O(log N)</span>
+          </div>
+          <p class="brand-subtitle mb-0">BISECTION RANGE-FINDER // TACTICAL TELEMETRY SYSTEM</p>
+        </div>
+      </div>
+
+      <!-- Mode / Difficulty & Utility Controls -->
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <div class="btn-group mode-selector" role="group" aria-label="Range Difficulty">
+          <button type="button" class="btn btn-tac btn-sm active" data-range="100">1..100</button>
+          <button type="button" class="btn btn-tac btn-sm" data-range="1000">1..1K</button>
+          <button type="button" class="btn btn-tac btn-sm" data-range="10000">1..10K</button>
+        </div>
+
+        <button id="btnAssist" type="button" class="btn btn-tac-amber btn-sm active" aria-pressed="true" title="Toggle Midpoint Assist (M to snap)">
+          MID ASSIST: <span id="assistState">ON</span>
+        </button>
+
+        <button id="btnMute" type="button" class="btn btn-tac btn-sm" aria-pressed="false" title="Toggle Sound Effects">
+          <span id="muteIcon">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Algorithm Telemetry HUD -->
+    <section class="row g-2 g-md-3 mb-3" aria-label="Algorithm Telemetry">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">LOW BOUND</div>
+          <div id="hudLow" class="telemetry-value text-phosphor">1</div>
+          <div class="telemetry-sub">MIN CANDIDATE</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">MIDPOINT</div>
+          <div id="hudMid" class="telemetry-value text-amber">50</div>
+          <div class="telemetry-sub">&lfloor;(L+H)/2&rfloor;</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">HIGH BOUND</div>
+          <div id="hudHigh" class="telemetry-value text-phosphor">100</div>
+          <div class="telemetry-sub">MAX CANDIDATE</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">AMMO LEFT</div>
+          <div id="hudAmmo" class="telemetry-value text-phosphor">7 / 7</div>
+          <div class="telemetry-sub">&lceil;log2(N)&rceil; SHOTS</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">SEARCH SPACE</div>
+          <div id="hudSpace" class="telemetry-value">100</div>
+          <div id="hudSpacePct" class="telemetry-sub">100.0% ACTIVE</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="hud-card telemetry-card h-100">
+          <div class="telemetry-label">EFFICIENCY</div>
+          <div id="hudScore" class="telemetry-value text-amber">100%</div>
+          <div id="hudShots" class="telemetry-sub">0 SHOTS FIRED</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Range-Finder Canvas -->
+    <main class="hud-card range-stage mb-3 p-3 p-md-4">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="telemetryBanner" class="telemetry-banner">READY // ACQUIRE TARGET ON CALIBRATION RAIL</span>
+        </div>
+        <div class="aim-readout font-mono">
+          AIM: <span id="aimValue" class="text-amber fw-bold">50</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="rangeCanvas" aria-label="Interactive Binary Search Calibration Rail"></canvas>
+      </div>
+
+      <!-- Targeting & Algorithm Action Controls -->
+      <div class="row g-3 align-items-center mt-2 pt-2 border-top-tac">
+        <div class="col-12 col-lg-6">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <label for="coordInput" class="font-mono small text-muted-tac mb-0">COORD:</label>
+            <input id="coordInput" type="number" class="form-control form-control-sm tactical-input" min="1" max="100" value="50" aria-label="Target Coordinate">
+            <input id="coordSlider" type="range" class="form-range tactical-slider flex-grow-1" min="1" max="100" value="50" aria-label="Coordinate Slider">
+            <button id="btnFire" type="button" class="btn btn-fire btn-sm px-3">
+              FIRE PROBE [ENTER]
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6 d-flex flex-wrap justify-content-lg-end gap-2">
+          <button id="btnSnapMid" type="button" class="btn btn-tac-amber btn-sm" title="Snap aim to optimal Midpoint (Key: M)">
+            SNAP MID [M]
+          </button>
+          <button id="btnStep" type="button" class="btn btn-tac btn-sm" title="Execute one optimal bisection step">
+            STEP
+          </button>
+          <button id="btnAuto" type="button" class="btn btn-tac btn-sm" title="Auto-solve using Binary Search">
+            AUTO-SOLVE
+          </button>
+          <button id="btnReset" type="button" class="btn btn-tac-danger btn-sm" title="Reset mission with new hidden target (Key: R)">
+            RESET [R]
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Panels: Shot Log & How-to-Play Legend -->
+    <section class="row g-3">
+      <div class="col-12 col-lg-6">
+        <div class="hud-card p-3 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="panel-title mb-0">TELEMETRY LOG</h2>
+            <span class="font-mono small text-muted-tac">BISECTION HISTORY</span>
+          </div>
+          <div id="shotLog" class="shot-log font-mono">
+            <div class="log-empty">Awaiting first probe launch...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="hud-card p-3 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h2 class="panel-title mb-0">HOW TO PLAY // FIELD MANUAL</h2>
+            <span class="font-mono small text-phosphor">O(log2 N)</span>
+          </div>
+          <ul class="manual-list mb-0">
+            <li><strong>Objective:</strong> Locate the hidden target on the <code>1..N</code> calibration rail before your <code>&lceil;log2(N)&rceil;</code> ammo runs out.</li>
+            <li><strong>Bisection Telemetry:</strong> Each probe reports <span class="text-amber">TOO LOW</span> (eliminates left half, <code>Low = guess + 1</code>) or <span class="text-danger-tac">TOO HIGH</span> (eliminates right half, <code>High = guess - 1</code>).</li>
+            <li><strong>Optimal Strategy:</strong> Always fire at <code>Mid = &lfloor;(Low + High) / 2&rfloor;</code> to cut the remaining search space in half every shot.</li>
+            <li><strong>Controls:</strong> Click/drag on the rail, use the coordinate input/slider, or keyboard: <code>&larr;/&rarr;</code> (fine), <code>Shift+&larr;/&rarr;</code> (coarse), <code>M</code> (snap to Mid), <code>Enter</code>/<code>Space</code> (fire), <code>R</code> (reset).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
